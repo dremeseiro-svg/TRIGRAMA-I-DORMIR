@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIGRAMA I DORMIR - DANIEL REMESEIRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --main-bg: #ffffff; 
+            --text-color: #000000; 
+            --accent-color: #555555; 
+            --viewer-bg: rgba(255, 255, 255, 0.98); 
+        }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact; }
+        
+        body { 
+            margin: 0; padding: 0; 
+            background-color: #f4f4f4; 
+            font-family: 'Lato', sans-serif; 
+            display: flex; flex-direction: column; align-items: center; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- DOSSIER A4 --- */
+        .page { 
+            width: 210mm; height: 296.5mm; background: var(--main-bg); 
+            margin: 20px 0; padding: 25mm; position: relative; 
+            display: flex; flex-direction: column; box-shadow: 0 0 30px rgba(0,0,0,0.1); 
+            page-break-after: always; overflow: hidden;
+        }
+        
+        .content-wrapper { max-width: 580px; margin: 0 auto; width: 100%; }
+
+        h2 { 
+            font-family: 'Playfair Display', serif; 
+            text-transform: uppercase; letter-spacing: 5px; 
+            font-weight: 400; font-size: 1.8rem; 
+            border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 35px; 
+            text-align: center;
+        }
+
+        h3 { 
+            font-family: 'Lato', sans-serif; 
+            font-size: 0.75rem; text-transform: uppercase; 
+            letter-spacing: 3px; margin-top: 30px; margin-bottom: 15px; font-weight: 700; 
+            color: var(--accent-color);
+        }
+
+        p { 
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem; line-height: 1.7; text-align: justify; margin-bottom: 15px; 
+        }
+
+        .img-box { width: 100%; margin: 25px 0; cursor: zoom-in; }
+        .img-box img { width: 100%; height: auto; display: block; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+
+        .narrative-text { 
+            font-family: 'Playfair Display', serif;
+            font-style: italic; font-size: 1.3rem; text-align: center; 
+            margin-top: 20px; color: #333;
+            padding: 0 20px;
+        }
+
+        .page-number { 
+            position: absolute; bottom: 12mm; right: 20mm; 
+            font-family: 'Lato', sans-serif; font-size: 0.7rem; 
+            color: #bbb; letter-spacing: 3px; font-weight: 700;
+        }
+
+        /* --- VISOR INTERACTIVO --- */
+        #viewer { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: var(--viewer-bg); z-index: 9999; flex-direction: column; 
+            align-items: center; justify-content: center; color: black; 
+        }
+        .viewer-close { 
+            position: absolute; top: 40px; right: 40px; 
+            font-family: 'Lato', sans-serif; font-size: 0.7rem; 
+            letter-spacing: 2px; text-transform: uppercase; 
+            background: #000; color: #fff; border: none; padding: 10px 18px; 
+            cursor: pointer; z-index: 10001; 
+        }
+        
+        .nav-arrow { 
+            position: absolute; top: 50%; transform: translateY(-50%);
+            font-size: 3.5rem; color: #000; cursor: pointer; 
+            transition: 0.3s; user-select: none; opacity: 0.3; padding: 20px;
+        }
+        .nav-arrow:hover { opacity: 1; }
+        .arrow-left { left: 30px; }
+        .arrow-right { right: 30px; }
+
+        .viewer-content { max-width: 80%; text-align: center; }
+        .viewer-content img { max-height: 65vh; max-width: 100%; margin-bottom: 25px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .v-title { font-family: 'Lato'; letter-spacing: 5px; font-size: 0.7rem; color: var(--accent-color); margin-bottom: 15px; text-transform: uppercase; font-weight: 700; }
+        .v-text { font-family: 'Playfair Display'; font-style: italic; font-size: 1.4rem; max-width: 650px; margin: 0 auto; color: #1a1a1a; }
+
+        /* --- PIE DE PÁGINA --- */
+        footer { 
+            margin-top: auto; text-align: center; 
+            font-family: 'Lato', sans-serif; font-size: 0.65rem; 
+            letter-spacing: 2px; color: var(--accent-color); 
+            text-transform: uppercase; border-top: 0.5px solid #eee; padding-top: 25px; 
+        }
+        .footer-links { margin-top: 12px; display: flex; justify-content: center; gap: 20px; align-items: center; }
+        .footer-links a { color: #000; text-decoration: none; font-weight: 700; }
+        
+        .btn-pdf { 
+            margin: 30px 0; background: #000; color: white; border: none; 
+            padding: 12px 25px; font-family: 'Lato'; cursor: pointer; 
+            letter-spacing: 2px; text-transform: uppercase; font-size: 0.7rem; 
+            transition: 0.3s;
+        }
+        .btn-pdf:hover { background: var(--accent-color); }
+
+        @media print {
+            body { background: white; }
+            .page { margin: 0; box-shadow: none; height: 297mm; }
+            #viewer, .btn-pdf, .nav-arrow { display: none !important; }
+        }
+        @page { size: A4; margin: 0; }
+    </style>
+</head>
+<body>
+
+    <div id="viewer">
+        <button class="viewer-close" onclick="closeViewer()">Cerrar / Volver</button>
+        <div class="nav-arrow arrow-left" onclick="changeSlide(-1)">&#10094;</div>
+        <div class="nav-arrow arrow-right" onclick="changeSlide(1)">&#10095;</div>
+        <div class="viewer-content">
+            <div class="v-title" id="v-title"></div>
+            <img id="v-img" src="" alt="">
+            <div class="v-text" id="v-text"></div>
+        </div>
+    </div>
+
+    <section class="page">
+        <div class="content-wrapper">
+           <h2 style="margin-top: 20px;">Sociedad Errante</h2>
+            <h3>DORMIR · Trigrama I</h3> 
+           
+            <p>La presente serie se articula en torno al concepto de Trigrama: una unidad narrativa mínima compuesta por tres estaciones visuales y tres breves soplos de lenguaje. Inspirados en la síntesis del haiku y en la simbología de los elementos, estos trípticos no buscan documentar un lugar, sino cartografiar la experiencia de la <em>dérive</em> (deriva).</p>
+            
+            <p>En la Sociedad Errante, el texto no actúa como título ni como explicación. Funciona, más bien, como una línea de tensión que atraviesa la imagen. Si la fotografía captura el rastro físico del caminar, el texto captura su eco psicológico. Juntos, forman una ecuación donde el espectador es el agente encargado de completar el sentido.</p>
+
+            <div style="margin-top: 40px;">
+                <h3>P.D.</h3>
+                <p style="font-size: 1rem;">Mi trabajo se centra en documentar "la deriva" de la identidad humana frente al ruido informativo, proponiendo una estética de la incertidumbre que obliga al espectador a reconstruir la imagen desde su propia subjetividad.</p>
+                
+                <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+                    <h3 style="margin-top: 0;">Técnica BULD</h3>
+                    <p style="font-family: 'Lato'; font-size: 0.85rem; color: #555;">Metodología: Fotografía digital de larga exposición (ICM).<br>
+                    <span style="letter-spacing: 2px; font-weight: 700;">SONY ILCE-6000 | MODO BULB</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">01</div>
+    </section>
+
+    <section class="page">
+        <div class="content-wrapper">
+            <h2 style="text-align: center; border: none; margin-bottom: 0;">DORMIR.</h2>
+            <p style="font-family: 'Lato'; font-size: 0.7rem; letter-spacing: 8px; text-align: center; text-transform: uppercase; color: #999; margin-bottom: 40px; font-weight: 700;">Trigrama I</p>
+            <div class="img-box" onclick="openViewer(0)">
+                <img src="image_01.jpg" alt="I">
+            </div>
+            <p class="narrative-text">La hierba verde es la edad que acrecienta mi desconcierto y mis dudas.</p>
+        </div>
+        <div class="page-number">02</div>
+    </section>
+
+    <section class="page">
+        <div class="content-wrapper">
+            <div class="img-box" style="margin-top: 50px;" onclick="openViewer(1)">
+                <img src="image_02.jpg" alt="II">
+            </div>
+            <p class="narrative-text">Las hojas muertas, me recuerdan los sueños.</p>
+        </div>
+        <div class="page-number">03</div>
+    </section>
+
+    <section class="page">
+        <div class="content-wrapper">
+            <div class="img-box" style="margin-top: 50px;" onclick="openViewer(2)">
+                <img src="image_03.jpg" alt="III">
+            </div>
+            <p class="narrative-text">En donde el viento derriba, ramas del corazón.</p>
+        </div>
+        <div class="page-number">04</div>
+    </section>
+
+    <section class="page">
+        <div class="content-wrapper">
+            <div class="img-box" onclick="openViewer(3)">
+                <img src="image_04.jpg" alt="IV">
+            </div>
+            <p class="narrative-text">Pasaron diez años en un momento.</p>
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn-pdf" onclick="window.print()">Generar Dossier Maestro PDF</button>
+            </div>
+        </div>
+        <footer>
+            Trigrama I — Daniel Remeseiro<br>
+            <div class="footer-links">
+                <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> |
+                <a href="https://wa.me/34654391870" target="_blank">WhatsApp</a> |
+                <a href="http://www.danielremeseiro.es" target="_blank">danielremeseiro.es</a>
+            </div>
+            <div style="margin-top: 10px; font-weight: 700;">© FEBRERO 2026</div>
+        </footer>
+        <div class="page-number">05</div>
+    </section>
+
+    <script>
+        const slides = [
+            { img: 'image_01.jpg', title: 'DORMIR I', text: 'La hierba verde es la edad que acrecienta mi desconcierto y mis dudas.' },
+            { img: 'image_02.jpg', title: 'DORMIR II', text: 'Las hojas muertas, me recuerdan los sueños.' },
+            { img: 'image_03.jpg', title: 'DORMIR III', text: 'En donde el viento derriba, ramas del corazón.' },
+            { img: 'image_04.jpg', title: 'DORMIR IV', text: 'Pasaron diez años en un momento.' }
+        ];
+        let currentSlide = 0;
+
+        function openViewer(index) {
+            currentSlide = index;
+            updateViewer();
+            document.getElementById('viewer').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeViewer() {
+            document.getElementById('viewer').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            updateViewer();
+        }
+
+        function updateViewer() {
+            const s = slides[currentSlide];
+            document.getElementById('v-img').src = s.img;
+            document.getElementById('v-title').innerText = s.title;
+            document.getElementById('v-text').innerText = s.text;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('viewer').style.display === 'flex') {
+                if (e.key === 'ArrowRight') changeSlide(1);
+                if (e.key === 'ArrowLeft') changeSlide(-1);
+                if (e.key === 'Escape') closeViewer();
+            }
+        });
+    </script>
+</body>
+</html>
